@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breeze of Madeena - 2026</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #0b5ed7;
+            --accent-color: #ffc107;
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #0d6efd, #052c65);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffc107;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .login-screen {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        .nav-tabs button {
+            flex: 1;
+            min-width: 120px;
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 13px;
+        }
+        .nav-tabs button.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 6px 8px;
+            text-align: center;
+            font-size: 13px;
+        }
+        th {
+            background-color: #cfe2ff;
+            color: #084298;
+        }
+        .stats-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 220px;
+            padding: 20px;
+            background: #cfe2ff;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 6px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            margin: 0 0 10px 0;
+            color: #084298;
+            font-size: 18px;
+        }
+        .stat-card p {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+            color: #052c65;
+        }
+        .entry-sub-tabs, .mark-sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .entry-sub-tabs button, .mark-sub-tabs button {
+            flex: 1;
+            background-color: #6c757d;
+        }
+        .entry-sub-tabs button.active-sub, .mark-sub-tabs button.active-sub {
+            background-color: #0d6efd;
+        }
+        .hidden { display: none !important; }
+        
+        .print-sheet {
+            border: 1px solid #000;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: white;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+        .print-header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+        }
+        .print-header h2 {
+            margin: 0;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .print-header span {
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .print-meta {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 13px;
+            border-bottom: 1px dashed #000;
+            padding-bottom: 5px;
+        }
+        @media print {
+            .nav-tabs, form, input, button, header, .no-print {
+                display: none !important;
+            }
+            body { background: white; }
+            .container { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
+            .print-sheet { 
+                border: 1px solid #000; 
+                margin-bottom: 15px; 
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Green_Dome_Madinah.jpg/800px-Green_Dome_Madinah.jpg" alt="Green Dome" class="header-logo">
+        <h2>Breeze of Madeena - 2026</h2>
+        <p>പ്രവേശിക്കാൻ പാസ്‌വേർഡ് നൽകുക</p>
+        <input type="password" id="passInput" placeholder="പാസ്‌വേർഡ് ടൈപ്പ് ചെയ്യുക">
+        <button onclick="checkLogin()">ലോഗിൻ ചെയ്യുക</button>
+        <p id="loginError" style="color: red; font-size: 14px;"></p>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="mainApp" class="hidden">
+        <header class="no-print">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Green_Dome_Madinah.jpg/800px-Green_Dome_Madinah.jpg" alt="Green Dome" class="header-logo">
+            <h1>Breeze of Madeena - 2026</h1>
+            <p>മദ്രസ മീലാദ് ഫെസ്റ്റ് മാനേജ്മെന്റ് സിസ്റ്റം</p>
+        </header>
+
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs no-print">
+                <button class="active" onclick="switchTab('students')">കുട്ടികൾ</button>
+                <button onclick="switchTab('competitions')">മത്സരങ്ങൾ</button>
+                <button onclick="switchTab('entries')">എൻട്രികൾ</button>
+                <button onclick="switchTab('marks')">മാർക്കും ഫലവും</button>
+                <button onclick="switchTab('pendingResults')">ഫലം പ്രഖ്യാപിക്കാനുള്ളത്</button>
+                <button onclick="switchTab('publishedResults')">ഫലം പ്രഖ്യാപിച്ചവ</button>
+                <button onclick="switchTab('results')">വിജയികൾ</button>
+                <button onclick="switchTab('dashboard')">പൂർണ്ണ വിവരം</button>
+            </div>
+
+            <!-- 1. Students Tab -->
+            <div id="students" class="tab-content active">
+                <h3>മത്സരാർത്ഥികളുടെ വിവരങ്ങൾ ചേർക്കാൻ / എഡിറ്റ് ചെയ്യാൻ</h3>
+                <form id="studentForm" onsubmit="saveStudent(event)">
+                    <input type="hidden" id="editIndex" value="">
+                    <input type="text" id="stdName" placeholder="കുട്ടിയുടെ പേര്" required>
+                    <select id="stdClass" required>
+                        <option value="">ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>
+                        <option value="1">1</option><option value="2">2</option>
+                        <option value="3">3</option><option value="4">4</option>
+                        <option value="5">5</option><option value="6">6</option>
+                        <option value="7">7</option><option value="8">8</option>
+                        <option value="9">9</option><option value="10">10</option>
+                    </select>
+                    <select id="stdGroup" required>
+                        <option value="">ഗ്രൂപ്പ് തിരഞ്ഞെടുക്കുക</option>
+                        <option value="Najmul Hudha">Najmul Hudha (100+)</option>
+                        <option value="Shamsul Hudha">Shamsul Hudha (200+)</option>
+                        <option value="Badrul Hudha">Badrul Hudha (300+)</option>
+                    </select>
+                    <select id="stdGender" required>
+                        <option value="">ആണോ പെണ്ണോ തിരഞ്ഞെടുക്കുക</option>
+                        <option value="Boy">ആൺകുട്ടി (Boy)</option>
+                        <option value="Girl">പെൺകുട്ടി (Girl)</option>
+                    </select>
+                    <input type="number" id="stdChest" placeholder="ചെസ്റ്റ് നമ്പർ" required>
+                    <button type="submit" id="studentSubmitBtn">കുട്ടിയെ ചേർക്കുക</button>
+                </form>
+
+                <hr style="margin: 20px 0;">
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                    <h4 style="margin: 0;">കുട്ടികളുടെ ലിസ്റ്റ് (<span id="totalStudentsCount">0</span> പേർ)</h4>
+                    <button onclick="window.print()" style="width: auto; background-color: #0d6efd; padding: 8px 15px; margin: 5px 0;">🖨️ പ്രിന്റ് എടുക്കുക</button>
+                </div>
+                
+                <input type="text" id="searchStudent" placeholder="പേരോ ചെസ്റ്റ് നമ്പറോ അടിച്ചു തിരയുക..." onkeyup="filterStudents()" style="margin-top: 10px;">
+                
+                <table id="studentTable">
+                    <thead>
+                        <tr>
+                            <th>ചെസ്റ്റ് നം</th>
+                            <th>പേര്</th>
+                            <th>ക്ലാസ്</th>
+                            <th>വിഭാഗം</th>
+                            <th>ഗ്രൂപ്പ്</th>
+                            <th>ലിംഗം</th>
+                            <th>നടപടി</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 2. Competitions Tab -->
+            <div id="competitions" class="tab-content">
+                <h3>മത്സരങ്ങൾ ചേർക്കാൻ</h3>
+                <form id="compForm" onsubmit="addCompetition(event)">
+                    <input type="text" id="compName" placeholder="മത്സരത്തിന്റെ പേര്" required>
+                    <select id="compCategory" required>
+                        <option value="">വിഭാഗം തിരഞ്ഞെടുക്കുക</option>
+                        <option value="Kids">Kids</option>
+                        <option value="Sub Junior">Sub Junior</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Senior">Senior</option>
+                        <option value="General">General</option>
+                    </select>
+                    <select id="compGender" required>
+                        <option value="BOY">ആൺകുട്ടികൾ (BOY)</option>
+                        <option value="GIRL">പെൺകുട്ടികൾ (GIRL)</option>
+                        <option value="GENERAL">പൊതുവായി (GENERAL)</option>
+                    </select>
+                    <select id="compType" required>
+                        <option value="SINGLE">SINGLE</option>
+                        <option value="GROUP">GROUP</option>
+                    </select>
+                    <button type="submit">മത്സരം ചേർക്കുക</button>
+                </form>
+
+                <h4>മത്സരങ്ങളുടെ ലിസ്റ്റ്</h4>
+                <table id="compTable">
+                    <thead>
+                        <tr>
+                            <th>ഐഡി (ID)</th>
+                            <th>മത്സരത്തിന്റെ പേര്</th>
+                            <th>വിഭാഗം</th>
+                            <th>ലിംഗം</th>
+                            <th>തരം</th>
+                        </tr>
+                    </thead>
+                    <tbody id="compTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 3. Entries Tab -->
+            <div id="entries" class="tab-content">
+                <h3>മത്സരത്തിലേക്ക് കുട്ടികളെ ചേർക്കൽ & സ്റ്റാറ്റസ് പരിശോധന</h3>
+                
+                <div class="entry-sub-tabs">
+                    <button id="btnWithEntries" onclick="switchEntrySubView('with')" class="active-sub">
+                        കുട്ടികളുടെ പേര് ചേർത്തവ (<span id="countWithEntries">0</span>)
+                    </button>
+                    <button id="btnWithoutEntries" onclick="switchEntrySubView('without')">
+                        കുട്ടികളുടെ പേര് ചേർക്കാത്തവ (<span id="countWithoutEntries">0</span>)
+                    </button>
+                </div>
+
+                <div id="entryStatusListView" style="margin-bottom: 20px; padding: 15px; border: 1px solid #dee2e6; border-radius: 6px; background: #fdfdfd;">
+                    <h4 id="entryStatusListTitle" style="margin-top: 0;">മത്സരങ്ങളുടെ ലിസ്റ്റ്</h4>
+                    <table id="entryStatusTable">
+                        <thead>
+                            <tr>
+                                <th>ഐഡി</th>
+                                <th>മത്സരത്തിന്റെ പേര്</th>
+                                <th>വിഭാഗം</th>
+                                <th>തരം</th>
+                                <th>നടപടി / തിരഞ്ഞെടുക്കാൻ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entryStatusTableBody"></tbody>
+                    </table>
+                </div>
+
+                <hr style="margin: 20px 0;">
+
+                <div id="entryManagementSection">
+                    <h4 id="selectedCompHeading">തിരഞ്ഞെടുത്ത മത്സരത്തിന്റെ എൻട്രികൾ</h4>
+                    <select id="entryCompSelect" onchange="loadCompetitionEntries()">
+                        <option value="">മത്സരം തിരഞ്ഞെടുക്കുക</option>
+                    </select>
+
+                    <div id="studentCheckboxContainer" style="margin-top: 15px; max-height: 250px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; border-radius: 4px; background: #fdfdfd;">
+                        <p style="color: gray;">ദയവായി ആദ്യം മുകളിൽ നിന്നും ഒരു മത്സരം തിരഞ്ഞെടുക്കുക.</p>
+                    </div>
+                    <button type="button" onclick="saveSelectedEntries()" style="background-color: #0d6efd; margin-top: 10px;">ടിക്ക് ചെയ്ത കുട്ടികളെ എൻട്രി സേവ് ചെയ്യുക</button>
+
+                    <h4 style="margin-top: 25px;">ഈ മത്സരത്തിൽ പങ്കെടുക്കുന്ന കുട്ടികളുടെ ലിസ്റ്റ്</h4>
+                    <table id="entryTable">
+                        <thead>
+                            <tr>
+                                <th>ചെസ്റ്റ് നം</th>
+                                <th>പേര്</th>
+                                <th>ക്ലാസ്</th>
+                                <th>ഗ്രൂപ്പ്</th>
+                                <th>കോഡ് ലെറ്റർ</th>
+                                <th>നടപടി</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entryTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. Marks Tab -->
+            <div id="marks" class="tab-content">
+                <h3>മാർക്കും സ്ഥാനവും നൽകാൻ</h3>
+                
+                <div class="mark-sub-tabs no-print">
+                    <button id="btnMarkDone" onclick="switchMarkSubView('done')" class="active-sub">
+                        മാർക്ക് ചേർത്തവ (<span id="countMarkDone">0</span>)
+                    </button>
+                    <button id="btnMarkPending" onclick="switchMarkSubView('pending')">
+                        മാർക്ക് ചേർക്കാനുള്ളവ (<span id="countMarkPending">0</span>)
+                    </button>
+                </div>
+
+                <div id="markStatusListView" class="no-print" style="margin-bottom: 20px; padding: 15px; border: 1px solid #dee2e6; border-radius: 6px; background: #fdfdfd;">
+                    <h4 id="markStatusListTitle" style="margin-top: 0;">മത്സരങ്ങളുടെ ലിസ്റ്റ്</h4>
+                    <table id="markStatusTable">
+                        <thead>
+                            <tr>
+                                <th>ഐഡി</th>
+                                <th>മത്സരത്തിന്റെ പേര്</th>
+                                <th>വിഭാഗം</th>
+                                <th>തരം</th>
+                                <th>നടപടി / മാർക്ക് നൽകാൻ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="markStatusTableBody"></tbody>
+                    </table>
+                </div>
+
+                <hr style="margin: 20px 0;" class="no-print">
+
+                <div id="markManagementSection">
+                    <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <label><strong>മത്സരം തിരഞ്ഞെടുക്കുക:</strong></label>
+                            <select id="markCompSelect" onchange="loadMarkEntries()"></select>
+                        </div>
+                        <button onclick="printMarkSheets()" style="width: auto; background-color: #0d6efd; padding: 10px 20px; margin-top: 22px;">🖨️ ജഡ്ജസ് ഫോർമാറ്റ് പ്രിന്റ് / PDF എടുക്കുക</button>
+                    </div>
+
+                    <div class="no-print" style="margin-top: 15px;">
+                        <table id="markTable">
+                            <thead>
+                                <tr>
+                                    <th>ചെസ്റ്റ് നം</th>
+                                    <th>പേര്</th>
+                                    <th>ക്ലാസ്</th>
+                                    <th>ഗ്രൂപ്പ്</th>
+                                    <th>കോഡ് ലെറ്റർ</th>
+                                    <th>ലഭിച്ച മാർക്ക് (Mark)</th>
+                                    <th>സ്ഥാനം (Auto)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="markTableBody"></tbody>
+                        </table>
+                        <button onclick="saveMarks()" style="background-color: #0d6efd; margin-top: 15px;">മാർക്കുകളും സ്ഥാനങ്ങളും സേവ് ചെയ്യുക</button>
+                    </div>
+
+                    <div id="printableMarkSheetsContainer" style="margin-top: 30px;"></div>
+                </div>
+            </div>
+
+            <!-- 5. Pending Results Tab -->
+            <div id="pendingResults" class="tab-content">
+                <h3>ഫലം പ്രഖ്യാപിക്കാനുള്ള മത്സരങ്ങൾ</h3>
+                <p>മാർക്കുകൾ നൽകിയിട്ടും ഇതുവരെ ഫലം പുറത്തുവിడని മത്സരങ്ങൾ താഴെ കാണാം. ഗ്രൂപ്പ് പോയിന്റുകൾ ഒപ്പത്തിനൊപ്പം എത്തിക്കാൻ (Close Fight നിലനിർത്താൻ) ഏത് മത്സര ഫലമാണ് ഇപ്പോൾ പ്രഖ്യാപിക്കേണ്ടത് എന്ന കൃത്യമായ നിർദ്ദേശം താഴെ നൽകിയിട്ടുണ്ട്.</p>
+                
+                <div id="smartSuggestionBox" style="margin-bottom: 20px; padding: 15px; background: #cfe2ff; border: 1px solid #b6d4fe; border-radius: 6px;">
+                    <h4 style="margin-top:0; color: #084298;">💡 കമ്പ്യൂട്ടർ നിർദ്ദേശം (Next Suggestion for Close Fight):</h4>
+                    <p id="smartSuggestionText" style="margin-bottom:0; font-weight: bold; color: #052c65;">കൃത്യമായ നിർദ്ദേശങ്ങൾ ഉടൻ ലഭ്യമാകും.</p>
+                </div>
+
+                <table id="pendingTable">
+                    <thead>
+                        <tr>
+                            <th>ഐഡി</th>
+                            <th>മത്സരത്തിന്റെ പേര്</th>
+                            <th>വിഭാഗം</th>
+                            <th>സ്റ്റാറ്റസ്</th>
+                            <th>നടപടി / വിജയികളെ കാണാൻ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTableBody"></tbody>
+                </table>
+
+                <div id="quickResultBox" class="hidden" style="margin-top: 20px; padding: 15px; background: #cfe2ff; border: 2px solid var(--primary-color); border-radius: 6px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 id="quickBoxTitle" style="margin: 0; color: var(--primary-color);">വിജയികളുടെ വിവരങ്ങൾ</h4>
+                        <button onclick="document.getElementById('quickResultBox').classList.add('hidden')" style="background: #dc3545; width: auto; padding: 4px 10px; margin: 0;">വായിച്ചു കഴിഞ്ഞു / Close ❌</button>
+                    </div>
+                    <div id="quickBoxContent" style="margin-top: 10px;"></div>
+                </div>
+            </div>
+
+            <!-- 6. Published Results Tab -->
+            <div id="publishedResults" class="tab-content">
+                <h3>ഫലം പ്രഖ്യാപിച്ച മത്സരങ്ങൾ</h3>
+                <table id="publishedTable">
+                    <thead>
+                        <tr>
+                            <th>ഐഡി</th>
+                            <th>മത്സരത്തിന്റെ പേര്</th>
+                            <th>വിഭാഗം</th>
+                            <th>സ്റ്റാറ്റസ്</th>
+                            <th>നടപടി (മാറ്റാൻ)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="publishedTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- 7. Results Tab -->
+            <div id="results" class="tab-content">
+                <h3 class="no-print">മത്സര ഫലങ്ങളും വിജയികളും (പ്രിന്റ് / PDF & WhatsApp Share)</h3>
+                <p class="no-print">ആവശ്യമുള്ള മത്സരങ്ങൾ ടിക്ക് ചെയ്ത് തിരഞ്ഞെടുക്കുക, തുടർന്ന് ഒറ്റ ക്ലിക്കിൽ മുഴുവൻ വിജയികളുടെയും ലിസ്റ്റ് പ്രിന്റ് ചെയ്യുകയോ PDF ആയി എടുക്കുകയോ അല്ലെങ്കിൽ വാട്സാപ്പിലേക്ക് ഷെയർ ചെയ്യുകയോ ചെയ്യാം.</p>
+                
+                <div class="no-print" style="margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="toggleSelectAllResults(true)" style="width: auto; background: #6c757d; padding: 6px 12px;">എല്ലാം തിരഞ്ഞെടുക്കുക</button>
+                    <button type="button" onclick="toggleSelectAllResults(false)" style="width: auto; background: #6c757d; padding: 6px 12px;">ഒഴിവാക്കുക</button>
+                    <button type="button" onclick="generateMultiResultsPrint()" style="width: auto; background: #198754; padding: 6px 15px;">🖨️ പ്രിന്റ് / PDF എടുക്കുക</button>
+                </div>
+
+                <div class="no-print" id="resultCheckboxContainer" style="max-height: 250px; overflow-y: auto; border: 1px solid #ced4da; padding: 10px; border-radius: 4px; background: #fdfdfd; margin-bottom: 20px;">
+                    <!-- Dynamically populated published competitions -->
+                </div>
+
+                <div id="multiResultOutput"></div>
+            </div>
+
+            <!-- 8. Dashboard Tab -->
+            <div id="dashboard" class="tab-content">
+                <h3>പൂർണ്ണ വിവരങ്ങളും ഗ്രൂപ്പ് പോയിന്റുകളും</h3>
+                
+                <p style="margin-bottom: 15px; font-weight: bold; color: #555;">
+                    📊 ഇതുവരെ ഫലം പുറത്തുവന്ന ആകെ മത്സരങ്ങൾ: <span id="publishedCountText" style="color: #0d6efd; font-size: 16px;">0</span>
+                </p>
+
+                <div id="neckToNeckAlert" style="margin-bottom: 20px; padding: 12px 15px; background: #cfe2ff; border: 1px solid #b6d4fe; border-radius: 6px; display: none;">
+                    <h4 style="margin-top:0; color: #084298;">🔥 ആവേശകരമായ ഇഞ്ചോടിഞ്ച് പോരാട്ടം! (Close Fight Alert)</h4>
+                    <p id="neckToNeckText" style="margin-bottom:0; color: #084298; font-weight: bold;"></p>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-card">
+                        <h4>Najmul Hudha</h4>
+                        <p id="scoreNajmul">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Shamsul Hudha</h4>
+                        <p id="scoreShamsul">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Badrul Hudha</h4>
+                        <p id="scoreBadrul">0</p>
+                    </div>
+                </div>
+                <hr>
+                <p><strong>ആകെ മത്സരങ്ങൾ:</strong> <span id="totalComps">0</span></p>
+                <p><strong>നടന്ന മത്സരങ്ങൾ:</strong> <span id="completedComps">0</span></p>
+                <p><strong>ഫലം പുറത്തുവന്നവ:</strong> <span id="publishedComps">0</span></p>
+                <button onclick="window.print()">റിപ്പോർട്ട് പ്രിന്റ് / PDF എടുക്കുക</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Configuration (മദ്രസയിലെ എല്ലാവർക്കും ഒരേ ഡാറ്റ കിട്ടാൻ)
+        const firebaseConfig = {
+            apiKey: "AIzaSyD-Placeholder-Key-For-Demo",
+            authDomain: "breeze-of-madeena-2026.firebaseapp.com",
+            databaseURL: "https://breeze-of-madeena-2026-default-rtdb.firebaseio.com",
+            projectId: "breeze-of-madeena-2026",
+            storageBucket: "breeze-of-madeena-2026.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        const initialStudents = [
+            {chest: 101, name: "ABDUL BASITH V", stdClass: 10, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 102, name: "MUHAMMAD SHIBLI EV", stdClass: 10, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 103, name: "NIHAD KM", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 104, name: "MUHAMMAD ISHAN EV", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 105, name: "MUHAMMAD NAJAD T", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 106, name: "NAJMUL JINAN P", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 107, name: "MUHAMMAD DILSHAD NK", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 108, name: "MUHAMMAD AFLAH TK", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 110, name: "JALALUDHEEN AK", stdClass: 7, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 111, name: "MUHAMMAD HASHIR MT", stdClass: 7, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 112, name: "MUHAMMAD ASHMIL P", stdClass: 7, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 113, name: "MUHAMMAD MUSTHAFA EV", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 114, name: "MUHAMMAD MARSHAD EK", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 115, name: "MUHAMMAD HADIN PV", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 116, name: "MUHAMMAD ISHAN T", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 117, name: "MUHAMMAD FAIZAN P", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 118, name: "MUHAMMAD SHAFIN AK", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 119, name: "MUHAMMAD MAZIN A", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 120, name: "MUHAMMAD SHINAS P", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 121, name: "ABDUL BARI T", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 122, name: "MUHAMMAD RIZAN C", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 125, name: "MUHAMMAD NUHMAN AT", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 126, name: "ADAM QANAS P", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 127, name: "MUHAMMAD YASIN T", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 128, name: "MUHAMMAD FAISAN TPC", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 129, name: "MURSHIDALI MT", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 130, name: "MUHAMMAD RABEEH K", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 131, name: "SWABEEH KC", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 132, name: "MUHAMMAD NAHYAN TK", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 133, name: "MUHAMMAD ZIYAD P", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 134, name: "MUHAMMAD ASHMIL P", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 135, name: "ISYAN JABIR K", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 136, name: "MUHAMMAD SHABIN T", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 137, name: "ABDUL HAZIM MT", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 140, name: "SAFVAN PV", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 141, name: "AJFAL P", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 142, name: "SHAHZIN AHMAD PV", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 143, name: "MUHAMMAD AZAN CK", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 144, name: "BADUSHA MUHYUDEEN T", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Boy"},
+            {chest: 151, name: "FATHIMA FIDHA P", stdClass: 10, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 152, name: "RINSHA ISMAIL M", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 153, name: "JANNA FATHIMA P", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 154, name: "RISHANA PV", stdClass: 9, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 155, name: "AYISHA SHABILA C", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 156, name: "NAFEESATHUL MISRIYA P", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 157, name: "JAZA FATHIMA C", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 158, name: "MINHA P", stdClass: 8, category: "Senior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 160, name: "FATHIMA SHAZA EV", stdClass: 7, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 161, name: "RINHA FATHIMA K", stdClass: 7, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 162, name: "HAIFA JAFIN EV", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 163, name: "NASHWA VT", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 164, name: "FATHIMA FAIHA P", stdClass: 6, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 165, name: "NABAHA AT", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 166, name: "JANNA FATHIMA P", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 167, name: "ISVA AYISHA K", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 168, name: "JAZA FATHIMA P", stdClass: 5, category: "Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 170, name: "FATHIMA RIZA KK", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 171, name: "FATHIMA VT", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 172, name: "FATHIMA RIYA M", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 173, name: "FATHIMA RADVA", stdClass: 4, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 174, name: "FATHIMA DHANA K", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 175, name: "FATHIMA AFLA P", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 176, name: "AYISHA RISHANA K", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 177, name: "FATHIMA SWALIHA VT", stdClass: 3, category: "Sub Junior", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 180, name: "ISHA MAHRIN P", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 181, name: "AYISHA HAZA TK", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 182, name: "FATHIMA", stdClass: 2, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 183, name: "KANZA FATHIMA KT", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 184, name: "AJVA FATHIMA K", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 185, name: "FATHIMA FAIHA M", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+            {chest: 186, name: "SANH KA FATHIMA", stdClass: 1, category: "Kids", group: "Najmul Hudha", gender: "Girl"},
+
+            {chest: 201, name: "MUHAMMAD SHADIN PV", stdClass: 10, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 202, name: "MUHAMMAD ASHMIL KP", stdClass: 10, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 203, name: "MOHAMMED AFNEED P", stdClass: 9, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 204, name: "MUHMMAD ARZAN", stdClass: 9, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 205, name: "MUHAMMAD RADIN T", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 206, name: "MUHAMMAD SHIBLI PV", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 207, name: "AJDAN T", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 210, name: "MUHAMMAD SHABIL PV", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 211, name: "MUHAMMAD SHAMIL PV", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 212, name: "MUHAMMAD ADNAN TP", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 213, name: "MUHAMMAD NABHAN TK", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 214, name: "MUHAMMAD SHAMIL K", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 215, name: "MUHAMMAD BINSHAD TK", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 216, name: "RAMSHAD M", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 217, name: "RAJAB MUHAMMAD EV", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 218, name: "MUHAMMAD RAZAL P", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 219, name: "MUHAMMAD NUJAID P", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 220, name: "BASIL ZAMAN V", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 221, name: "MUHAMMAD RABIH KC", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 222, name: "MUHAMMAD FADIL CK", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 223, name: "MUHAMMAD HASHIM KP", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 225, name: "MUHAMMAD SHADIN PV", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 226, name: "RAZIL RAHIM P", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 227, name: "MUHAMMED SHASIN T", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 228, name: "MUHAMMAD SINAN K", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 229, name: "RAZIN IBRAHIM MT", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 230, name: "MUHAMMAD ADIL MT", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 231, name: "ZAYAN RAHMAN EP", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 232, name: "HADI ZAMAN P", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 233, name: "MUHAMMAD RAJI P", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 234, name: "RIZAN MUHAMMAD P", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 235, name: "MUHAMMAD NAFIH T", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 236, name: "MUHAMMAD SAHAL VT", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 237, name: "MUHAMMAD SHAZIM K", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 240, name: "MUHAMMAD SHAHIN AK", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 241, name: "ADIL ABDULLAH M", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 242, name: "MUHAMMAD NISHAN VT", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 243, name: "MUHAMMAD AFLAH PV", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Boy"},
+            {chest: 251, name: "FATHIMA ANSI T", stdClass: 10, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 252, name: "MILSHA EP", stdClass: 10, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 253, name: "SANA M", stdClass: 9, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 254, name: "AYISHA RASHA MT", stdClass: 9, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 255, name: "HANNA FATHIMA P", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 256, name: "NAYLA FATHIMA M", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 257, name: "ISHANA FATHIMA P", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 258, name: "FATHIMA FIDHA", stdClass: 8, category: "Senior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 260, name: "FATHIMA FELLA P", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 261, name: "ZIYYA FATHIMA P", stdClass: 7, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 262, name: "FATHIMA RANNA MT", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 263, name: "NAFLA T", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 264, name: "FANSA MAHRIN P", stdClass: 6, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 265, name: "FATHIMA NIHA EP", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 266, name: "AIZLIN TK", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 267, name: "SULAIKA MEHARIN CK", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 268, name: "FATHIMA SHAZA TK", stdClass: 5, category: "Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 270, name: "FATHIMA JADVA T", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 271, name: "ALEENA YAMIN T", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 272, name: "HADIYA T", stdClass: 4, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 273, name: "IFRA FATHIMA MT", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 274, name: "NAJLA EP", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 275, name: "RUBA FATHIMA T", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 276, name: "FATHIMA ZAHRA EV", stdClass: 3, category: "Sub Junior", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 280, name: "ISHA MAHRIN EK", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 281, name: "NIHA FATHIMA K", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 282, name: "SHAZMIN M", stdClass: 2, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 283, name: "ZAHRA BATHOOL EV", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 284, name: "FATHIMA RANZA P", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 285, name: "FATHIMA AZVIN P", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 286, name: "ZIYA MEHFIL T", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+            {chest: 287, name: "MIHLA EP", stdClass: 1, category: "Kids", group: "Shamsul Hudha", gender: "Girl"},
+
+            {chest: 301, name: "MUHAMMAD MINHAJ EP", stdClass: 10, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 302, name: "IBRAHIM ANSAB TP", stdClass: 10, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 303, name: "MUHAMMAD SHAZIN AK", stdClass: 9, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 304, name: "MUHAMMAD QASIF CK", stdClass: 9, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 305, name: "MUHAMMAD LIBAN CH", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 306, name: "ABI SWABI P", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 307, name: "SHADIN T", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 310, name: "MUHAMMAD NAHEEL PV", stdClass: 7, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 311, name: "MUHAMMAD RISHAN EV", stdClass: 7, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 312, name: "MUHAMMAD NASIH EP", stdClass: 7, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 313, name: "MUHAMMAD SHAMEEM TV", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 314, name: "MUHAMMAD MAZIN C", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 315, name: "MUHAMMAD ASHBAL KP", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 316, name: "MUHAMMAD SHIBLI P", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 317, name: "MUHAMMAD SHABIL EV", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 318, name: "MUHAMMAD SIYAS K", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 319, name: "AHMMAD NAJIL MK", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 320, name: "MUHAMMAD YAZEED TK", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 321, name: "KIDASH C", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 322, name: "ABDHUL FATHAF PV", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 323, name: "SHADIN MUHAMMAD C", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 325, name: "ZAYAN P", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 326, name: "SHADIL RISHU P", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 327, name: "MUHAMMAD HADIN C", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 328, name: "MUHAMMAD ARSHID U", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 329, name: "MUHAMMAD ANSHIF MT", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 330, name: "MUHAMMAD SULAIM VT", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 331, name: "MUZAMIL EK", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 332, name: "MUHAMMAD SHASMIL AK", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 333, name: "MUHAMMAD ZAYAN MT", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 334, name: "ADAM HAQ P", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 335, name: "MUHAMMAD ZAYAN P", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 336, name: "MIRASH AHMAD EV", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 337, name: "RAZIL RAHMAN P", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 338, name: "MUHAMMAD VASEEM K", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 340, name: "FAVZAN PV", stdClass: 2, category: "Kids", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 341, name: "MUHAMMAD RINSHIN K", stdClass: 2, category: "Kids", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 342, name: "MUHAMMAD IZDHAN P", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 343, name: "MUHAMMAD ADIL MT", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Boy"},
+            {chest: 351, name: "DIYA FATHIMA P", stdClass: 10, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 352, name: "SAFA M", stdClass: 10, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 353, name: "FATHIMA SHALIYA PV", stdClass: 9, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 354, name: "FATHIMA LIYA", stdClass: 9, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 355, name: "NAJA FATHIMA", stdClass: 9, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 356, name: "FATHIMA ZIYA MT", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 357, name: "NIYA JABIN P", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 358, name: "KADEEJA RIFA MT", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 359, name: "FATHIMA NAJA T", stdClass: 8, category: "Senior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 360, name: "SHANZA VT", stdClass: 7, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 361, name: "FATHIMA SINVA VT", stdClass: 7, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 362, name: "NAHRIN KT", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 363, name: "SANHA SHERIN M", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 364, name: "FATHIMA HANNON EV", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 365, name: "FIDHA FATHIMA P", stdClass: 6, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 366, name: "SHIZNA SHERIN M", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 367, name: "FATHIMA RANNA K", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 368, name: "AYISHA ABIYA T", stdClass: 5, category: "Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 370, name: "SHIFANA K", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 371, name: "ZIYA SAMRIN T", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 372, name: "NASRIYA JABIN K", stdClass: 4, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 373, name: "NADIYA JABIN KP", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 374, name: "FATHIMA DIYA K", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 375, name: "FATHIMA LAYYA M", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 376, name: "EVA TK", stdClass: 3, category: "Sub Junior", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 380, name: "RIMSHA M", stdClass: 2, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 381, name: "FATHIMA HIZA PV", stdClass: 2, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 382, name: "MISHA ZUHRA M", stdClass: 2, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 383, name: "FATHIMA MISHFA P", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 384, name: "DAIBA DANEEN TK", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 385, name: "ISHA MAHRIN KK", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Girl"},
+            {chest: 386, name: "SHAZA MAHRIN A", stdClass: 1, category: "Kids", group: "Badrul Hudha", gender: "Girl"}
+        ];
+
+        const initialCompetitions = [
+            {id: 1, name: "KASARA KALI", category: "Kids", gender: "BOY", type: "SINGLE"},
+            {id: 2, name: "KASARA KALI", category: "Kids", gender: "GIRL", type: "SINGLE"},
+            {id: 3, name: "MIDAYI PERUKKAL", category: "Kids", gender: "BOY", type: "SINGLE"},
+            {id: 4, name: "MIDAYI PERUKKAL", category: "Kids", gender: "GIRL", type: "SINGLE"},
+            {id: 5, name: "COLOURING", category: "Kids", gender: "BOY", type: "SINGLE"},
+            {id: 6, name: "COLOURING", category: "Kids", gender: "GIRL", type: "SINGLE"},
+            {id: 7, name: "SONG", category: "Kids", gender: "BOY", type: "SINGLE"},
+            {id: 8, name: "SONG", category: "Kids", gender: "GIRL", type: "SINGLE"},
+            {id: 9, name: "QIRA`TH", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 10, name: "QIRA`TH", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 11, name: "HIFZ", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 12, name: "HIFZ", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 13, name: "PENCIL DRAWING", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 14, name: "PENCIL DRAWING", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 15, name: "READING", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 16, name: "READING", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 17, name: "MEMORY TEST", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 18, name: "MEMORY TEST", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 19, name: "HANDWRITING", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 20, name: "HANDWRITING", category: "Sub Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 21, name: "MADHU SONG", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 22, name: "MALAYALAM SPEECH", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 23, name: "STORYTELLING", category: "Sub Junior", gender: "BOY", type: "SINGLE"},
+            {id: 24, name: "GROUP SONG", category: "Sub Junior", gender: "BOY", type: "GROUP"},
+            {id: 25, name: "QIRA`TH", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 26, name: "QIRA`TH", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 27, name: "HIFZ", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 28, name: "HIFZ", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 29, name: "PENCIL DRAWING", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 30, name: "PENCIL DRAWING", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 31, name: "QUIZ", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 32, name: "QUIZ", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 33, name: "READING", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 34, name: "READING", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 35, name: "SPELLING BEE", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 36, name: "SPELLING BEE", category: "Junior", gender: "GIRL", type: "SINGLE"},
+            {id: 37, name: "MADHU SONG", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 38, name: "MALAYALAM SPEECH", category: "Junior", gender: "BOY", type: "SINGLE"},
+            {id: 39, name: "GROUP SONG", category: "Junior", gender: "BOY", type: "GROUP"},
+            {id: 40, name: "QIRA`TH", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 41, name: "QIRA`TH", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 42, name: "HIFZ", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 43, name: "HIFZ", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 44, name: "WATERCOLOR", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 45, name: "WATERCOLOR", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 46, name: "QUIZ", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 47, name: "QUIZ", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 48, name: "ARBIC GAME", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 49, name: "ARBIC GAME", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 50, name: "STORY WRITING", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 51, name: "STORY WRITING", category: "Senior", gender: "GIRL", type: "SINGLE"},
+            {id: 52, name: "MADHU SONG", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 53, name: "MALAYALAM SPEECH", category: "Senior", gender: "BOY", type: "SINGLE"},
+            {id: 54, name: "GROUP SONG", category: "Senior", gender: "BOY", type: "GROUP"},
+            {id: 55, name: "CALLIGRAPHY", category: "General", gender: "BOY", type: "SINGLE"},
+            {id: 56, name: "CALLIGRAPHY", category: "General", gender: "GIRL", type: "SINGLE"},
+            {id: 57, name: "PAPER CRAFT", category: "General", gender: "BOY", type: "SINGLE"},
+            {id: 58, name: "PAPER CRAFT", category: "General", gender: "GIRL", type: "SINGLE"},
+            {id: 59, name: "POSTER DESIGNING", category: "General", gender: "BOY", type: "SINGLE"},
+            {id: 60, name: "POSTER DESIGNING", category: "General", gender: "GIRL", type: "SINGLE"},
+            {id: 61, name: "MAPPILA PATTU", category: "General", gender: "BOY", type: "SINGLE"},
+            {id: 62, name: "ENGLISH SPEECH", category: "General", gender: "BOY", type: "SINGLE"},
+            {id: 63, name: "MALAPPATTU", category: "General", gender: "GIRL", type: "GROUP"},
+            {id: 64, name: "MAWLID PARAYANAM", category: "General", gender: "GIRL", type: "GROUP"},
+            {id: 65, name: "BURDA", category: "General", gender: "GIRL", type: "GROUP"}
+        ];
+
+        let students = [];
+        let competitions = [];
+        let entries = {};
+        let publishedStatus = {};
+        let currentEntrySubView = 'with';
+        let currentMarkSubView = 'done';
+
+        // Realtime Data Sync from Firebase
+        db.ref('breeze_data').on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                students = data.students || initialStudents;
+                competitions = data.competitions || initialCompetitions;
+                entries = data.entries || {};
+                publishedStatus = data.publishedStatus || {};
+            } else {
+                students = initialStudents;
+                competitions = initialCompetitions;
+                syncToCloud();
+            }
+            refreshUI();
+        });
+
+        function syncToCloud() {
+            db.ref('breeze_data').set({
+                students: students,
+                competitions: competitions,
+                entries: entries,
+                publishedStatus: publishedStatus
+            });
+        }
+
+        function checkLogin() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === '2026') {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                refreshUI();
+            } else {
+                document.getElementById('loginError').innerText = 'തെറ്റായ പാസ്‌വേർഡ്! വീണ്ടും ശ്രമിക്കുക.';
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            const buttons = document.querySelectorAll('.nav-tabs button');
+            const tabMap = { 'students': 0, 'competitions': 1, 'entries': 2, 'marks': 3, 'pendingResults': 4, 'publishedResults': 5, 'results': 6, 'dashboard': 7 };
+            if (buttons[tabMap[tabId]]) buttons[tabMap[tabId]].classList.add('active');
+
+            if(tabId === 'entries') renderEntryStatusList();
+            if(tabId === 'marks') renderMarkStatusList();
+            if(tabId === 'dashboard') updateDashboard();
+            if(tabId === 'pendingResults') renderPendingResults();
+            if(tabId === 'publishedResults') renderPublishedResults();
+            if(tabId === 'results') renderResultCheckboxes();
+        }
+
+        function saveStudent(e) {
+            e.preventDefault();
+            const editIdx = document.getElementById('editIndex').value;
+            const name = document.getElementById('stdName').value;
+            const stdClass = parseInt(document.getElementById('stdClass').value);
+            const group = document.getElementById('stdGroup').value;
+            const gender = document.getElementById('stdGender').value;
+            const chest = document.getElementById('stdChest').value;
+
+            let category = 'Kids';
+            if (stdClass >= 3 && stdClass <= 4) category = 'Sub Junior';
+            else if (stdClass >= 5 && stdClass <= 7) category = 'Junior';
+            else if (stdClass >= 8 && stdClass <= 10) category = 'Senior';
+
+            if (editIdx === '') {
+                students.push({ chest, name, stdClass, category, group, gender });
+                alert('കുട്ടിയെ വിജയകരമായി ചേർത്തു!');
+            } else {
+                students[editIdx] = { chest, name, stdClass, category, group, gender };
+                document.getElementById('editIndex').value = '';
+                document.getElementById('studentSubmitBtn').innerText = 'കുട്ടിയെ ചേർക്കുക';
+                alert('വിവരങ്ങൾ വിജയകരമായി അപ്ഡേറ്റ് ചെയ്തു!');
+            }
+
+            syncToCloud();
+            document.getElementById('studentForm').reset();
+            renderStudents();
+        }
+
+        function editStudent(index) {
+            const s = students[index];
+            document.getElementById('editIndex').value = index;
+            document.getElementById('stdName').value = s.name;
+            document.getElementById('stdClass').value = s.stdClass;
+            document.getElementById('stdGroup').value = s.group;
+            document.getElementById('stdGender').value = s.gender;
+            document.getElementById('stdChest').value = s.chest;
+            document.getElementById('studentSubmitBtn').innerText = 'വിവരങ്ങൾ മാറ്റം വരുത്തുക';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function renderStudents(list = students) {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+            document.getElementById('totalStudentsCount').innerText = students.length;
+
+            if(!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7">കുട്ടികളുടെ വിവരങ്ങൾ ലഭ്യമല്ല.</td></tr>';
+                return;
+            }
+            list.forEach((s, index) => {
+                tbody.innerHTML += `<tr>
+                    <td>${s.chest}</td>
+                    <td>${s.name}</td>
+                    <td>${s.stdClass}</td>
+                    <td>${s.category}</td>
+                    <td>${s.group}</td>
+                    <td>${s.gender}</td>
+                    <td class="no-print">
+                        <button onclick="editStudent(${index})" style="background:#ffc107; color:black; padding:4px 8px; margin-bottom:4px; width:auto;">എഡിറ്റ്</button>
+                        <button onclick="deleteStudent(${index})" style="background:red; padding:4px 8px; width:auto;">ഡിലീറ്റ്</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function filterStudents() {
+            const query = document.getElementById('searchStudent').value.toLowerCase().trim();
+            if(query === '') {
+                renderStudents(students);
+                return;
+            }
+            const filtered = students.filter(s => 
+                (s.name && s.name.toLowerCase().includes(query)) || 
+                (s.chest && s.chest.toString().includes(query))
+            );
+            renderStudents(filtered);
+        }
+
+        function deleteStudent(index) {
+            if(confirm('തീർച്ചയായും ഡിലീറ്റ് ചെയ്യണോ?')) {
+                students.splice(index, 1);
+                syncToCloud();
+                renderStudents();
+            }
+        }
+
+        function addCompetition(e) {
+            e.preventDefault();
+            const name = document.getElementById('compName').value;
+            const category = document.getElementById('compCategory').value;
+            const gender = document.getElementById('compGender').value;
+            const type = document.getElementById('compType').value;
+            const id = competitions.length + 1;
+
+            competitions.push({ id, name, category, gender, type });
+            syncToCloud();
+            document.getElementById('compForm').reset();
+            renderCompetitions();
+            updateDropdowns();
+            alert('മത്സരം വിജയകരമായി ചേർത്തു!');
+        }
+
+        function renderCompetitions() {
+            const tbody = document.getElementById('compTableBody');
+            tbody.innerHTML = '';
+            competitions.forEach((c) => {
+                tbody.innerHTML += `<tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>${c.category}</td>
+                    <td><strong>${c.gender || 'GENERAL'}</strong></td>
+                    <td>${c.type}</td>
+                </tr>`;
+            });
+        }
+
+        function updateDropdowns() {
+            ['entryCompSelect', 'markCompSelect'].forEach(id => {
+                const select = document.getElementById(id);
+                if(!select) return;
+                select.innerHTML = '<option value="">മത്സരം തിരഞ്ഞെടുക്കുക</option>';
+                competitions.forEach(c => {
+                    select.innerHTML += `<option value="${c.id}">${c.id}. ${c.name} (${c.category} - ${c.gender || 'GEN'} - ${c.type})</option>`;
+                });
+            });
+        }
+
+        function switchEntrySubView(viewType) {
+            currentEntrySubView = viewType;
+            document.getElementById('btnWithEntries').classList.remove('active-sub');
+            document.getElementById('btnWithoutEntries').classList.remove('active-sub');
+
+            if(viewType === 'with') {
+                document.getElementById('btnWithEntries').classList.add('active-sub');
+            } else {
+                document.getElementById('btnWithoutEntries').classList.add('active-sub');
+            }
+            renderEntryStatusList();
+        }
+
+        function renderEntryStatusList() {
+            let withCount = 0;
+            let withoutCount = 0;
+
+            competitions.forEach(c => {
+                let compEntries = entries[c.id];
+                if(compEntries && compEntries.length > 0) {
+                    withCount++;
+                } else {
+                    withoutCount++;
+                }
+            });
+
+            document.getElementById('countWithEntries').innerText = withCount;
+            document.getElementById('countWithoutEntries').innerText = withoutCount;
+
+            const tbody = document.getElementById('entryStatusTableBody');
+            tbody.innerHTML = '';
+
+            let filteredComps = competitions.filter(c => {
+                let hasEntries = entries[c.id] && entries[c.id].length > 0;
+                return currentEntrySubView === 'with' ? hasEntries : !hasEntries;
+            });
+
+            if(filteredComps.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5">ഈ വിഭാഗത്തിൽ മത്സരങ്ങൾ ഒന്നും ലഭ്യമല്ല.</td></tr>`;
+                return;
+            }
+
+            filteredComps.forEach(c => {
+                let count = entries[c.id] ? entries[c.id].length : 0;
+                tbody.innerHTML += `<tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>${c.category} (${c.gender || 'GEN'})</td>
+                    <td>${c.type}</td>
+                    <td>
+                        <button onclick="selectCompetitionForEntry(${c.id})" style="background: var(--primary-color); padding: 5px 10px; width: auto; margin:0;">
+                            എൻട്രി നൽകാൻ / മാറ്റാൻ (${count} പേർ) ➡️
+                        </button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function selectCompetitionForEntry(compId) {
+            document.getElementById('entryCompSelect').value = compId;
+            loadCompetitionEntries();
+            document.getElementById('entryManagementSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadCompetitionEntries() {
+            const compId = document.getElementById('entryCompSelect').value;
+            const container = document.getElementById('studentCheckboxContainer');
+            container.innerHTML = '';
+
+            if(!compId) {
+                container.innerHTML = '<p style="color: gray;">ദയവായി ആദ്യം മുകളിൽ നിന്നും ഒരു മത്സരം തിരഞ്ഞെടുക്കുക.</p>';
+                loadCompetitionEntriesTable();
+                return;
+            }
+
+            const comp = competitions.find(c => c.id == compId);
+            if(!comp) return;
+
+            let eligibleStudents = students.filter(s => {
+                let matchCat = (s.category === comp.category);
+                let matchGender = true;
+                if(comp.gender && comp.gender !== 'GENERAL') {
+                    if(comp.gender === 'BOY') matchGender = (s.gender === 'Boy');
+                    if(comp.gender === 'GIRL') matchGender = (s.gender === 'Girl');
+                }
+                return matchCat && matchGender;
+            });
+
+            if(eligibleStudents.length === 0) {
+                container.innerHTML = '<p style="color: red;">ഈ മത്സര വിഭാഗത്തിന് യോഗ്യരായ കുട്ടികൾ ആരുമില്ല.</p>';
+                loadCompetitionEntriesTable();
+                return;
+            }
+
+            let currentEntries = entries[compId] || [];
+            let enteredChestList = currentEntries.map(e => e.chest);
+
+            let html = '<div style="margin-bottom: 8px;"><label><input type="checkbox" id="selectAllCheckbox" onclick="toggleSelectAll(this)"> <b>എല്ലാ കുട്ടികളെയും തിരഞ്ഞെടുക്കുക / മാറ്റുക</b></label></div><hr style="margin:5px 0;">';
+            
+            eligibleStudents.forEach(s => {
+                let isChecked = enteredChestList.includes(s.chest) ? 'checked' : '';
+                html += `<div style="margin: 4px 0;">
+                    <label>
+                        <input type="checkbox" name="compStudentCheckbox" value="${s.chest}" ${isChecked}> 
+                        ചെസ്റ്റ് നം: <b>${s.chest}</b> - ${s.name} (${s.group}, ക്ലാസ്: ${s.stdClass})
+                    </label>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            loadCompetitionEntriesTable();
+        }
+
+        function toggleSelectAll(master) {
+            const checkboxes = document.querySelectorAll('input[name="compStudentCheckbox"]');
+            checkboxes.forEach(cb => cb.checked = master.checked);
+        }
+
+        function saveSelectedEntries() {
+            const compId = document.getElementById('entryCompSelect').value;
+            if(!compId) return alert('ദയവായി ഒരു മത്സരം തിരഞ്ഞെടുക്കുക!');
+
+            const checkedBoxes = document.querySelectorAll('input[name="compStudentCheckbox"]:checked');
+            let selectedList = [];
+
+            checkedBoxes.forEach(cb => {
+                let chest = cb.value;
+                let std = students.find(s => s.chest == chest);
+                if(std) {
+                    let existing = (entries[compId] || []).find(e => e.chest == chest);
+                    selectedList.push({
+                        chest: std.chest,
+                        name: std.name,
+                        class: std.stdClass,
+                        group: std.group,
+                        code: existing ? existing.code : '',
+                        mark: existing ? existing.mark : '',
+                        rank: existing ? existing.rank : 0
+                    });
+                }
+            });
+
+            entries[compId] = selectedList;
+            syncToCloud();
+            alert('എൻട്രികൾ വിജയകരമായി സേവ് ചെയ്തു!');
+            loadCompetitionEntriesTable();
+            renderEntryStatusList();
+            renderMarkStatusList();
+        }
+
+        function loadCompetitionEntriesTable() {
+            const compId = document.getElementById('entryCompSelect').value;
+            const tbody = document.getElementById('entryTableBody');
+            tbody.innerHTML = '';
+            if(!compId || !entries[compId]) return;
+
+            entries[compId].forEach((en, idx) => {
+                const std = students.find(s => s.chest == en.chest);
+                tbody.innerHTML += `<tr>
+                    <td>${en.chest}</td>
+                    <td>${en.name}</td>
+                    <td>${std ? std.stdClass : '-'}</td>
+                    <td>${std ? std.group : '-'}</td>
+                    <td><input type="text" value="${en.code || ''}" onchange="updateCode('${compId}', ${idx}, this.value)" style="width:80px; margin:0;"></td>
+                    <td><button onclick="removeEntry('${compId}', ${idx})" style="background:red; padding:4px; width:auto;">മാറ്റുക</button></td>
+                </tr>`;
+            });
+        }
+
+        function updateCode(compId, idx, val) {
+            entries[compId][idx].code = val;
+            syncToCloud();
+        }
+
+        function removeEntry(compId, idx) {
+            entries[compId].splice(idx, 1);
+            syncToCloud();
+            loadCompetitionEntries();
+            renderEntryStatusList();
+            renderMarkStatusList();
+        }
+
+        function switchMarkSubView(viewType) {
+            currentMarkSubView = viewType;
+            document.getElementById('btnMarkDone').classList.remove('active-sub');
+            document.getElementById('btnMarkPending').classList.remove('active-sub');
+
+            if(viewType === 'done') {
+                document.getElementById('btnMarkDone').classList.add('active-sub');
+            } else {
+                document.getElementById('btnMarkPending').classList.add('active-sub');
+            }
+            renderMarkStatusList();
+        }
+
+        function renderMarkStatusList() {
+            let doneCount = 0;
+            let pendingCount = 0;
+
+            competitions.forEach(c => {
+                let compEntries = entries[c.id];
+                if(compEntries && compEntries.length > 0) {
+                    let hasAllProcessed = compEntries.every(e => e.mark !== '' && e.mark !== undefined);
+                    if(hasAllProcessed) {
+                        doneCount++;
+                    } else {
+                        pendingCount++;
+                    }
+                }
+            });
+
+            document.getElementById('countMarkDone').innerText = doneCount;
+            document.getElementById('countMarkPending').innerText = pendingCount;
+
+            const tbody = document.getElementById('markStatusTableBody');
+            tbody.innerHTML = '';
+
+            let filteredComps = competitions.filter(c => {
+                let compEntries = entries[c.id];
+                if(!compEntries || compEntries.length === 0) return false;
+                let hasAllProcessed = compEntries.every(e => e.mark !== '' && e.mark !== undefined);
+                return currentMarkSubView === 'done' ? hasAllProcessed : !hasAllProcessed;
+            });
+
+            if(filteredComps.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5">ഈ വിഭാഗത്തിൽ മത്സരങ്ങൾ ഒന്നും ലഭ്യമല്ല.</td></tr>`;
+                return;
+            }
+
+            filteredComps.forEach(c => {
+                let count = entries[c.id] ? entries[c.id].length : 0;
+                tbody.innerHTML += `<tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>${c.category} (${c.gender || 'GEN'})</td>
+                    <td>${c.type}</td>
+                    <td>
+                        <button onclick="selectCompetitionForMark(${c.id})" style="background: var(--primary-color); padding: 5px 10px; width: auto; margin:0;">
+                            മാർക്ക് നൽകാൻ (${count} പേർ) ➡️
+                        </button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function selectCompetitionForMark(compId) {
+            document.getElementById('markCompSelect').value = compId;
+            loadMarkEntries();
+            document.getElementById('markManagementSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function loadMarkEntries() {
+            const compId = document.getElementById('markCompSelect').value;
+            const tbody = document.getElementById('markTableBody');
+            tbody.innerHTML = '';
+            
+            if(!compId || !entries[compId]) {
+                document.getElementById('printableMarkSheetsContainer').innerHTML = '';
+                return;
+            }
+
+            entries[compId].forEach((en, idx) => {
+                const std = students.find(s => s.chest == en.chest);
+                tbody.innerHTML += `<tr>
+                    <td>${en.chest}</td>
+                    <td>${en.name}</td>
+                    <td>${std ? std.stdClass : '-'}</td>
+                    <td>${std ? std.group : '-'}</td>
+                    <td>${en.code || '-'}</td>
+                    <td>
+                        <input type="number" step="0.5" value="${en.mark !== undefined && en.mark !== '' ? en.mark : ''}" 
+                               oninput="updateMark('${compId}', ${idx}, this.value)" 
+                               placeholder="മാർക്ക്" style="width:110px; margin:0;">
+                    </td>
+                    <td><strong id="rank_display_${compId}_${idx}">${en.rank ? en.rank + ' സ്ഥാനം' : '-'}</strong></td>
+                </tr>`;
+            });
+
+            generatePrintableMarkSheets(compId);
+        }
+
+        function updateMark(compId, idx, val) {
+            entries[compId][idx].mark = val === '' ? '' : parseFloat(val);
+            calculateAutoRanks(compId);
+        }
+
+        function calculateAutoRanks(compId) {
+            let compEntries = entries[compId];
+            if(!compEntries) return;
+            let validEntries = compEntries.map((en, index) => ({ index, mark: en.mark }));
+            validEntries = validEntries.filter(e => e.mark !== '' && e.mark !== undefined && !isNaN(e.mark));
+            validEntries.sort((a, b) => b.mark - a.mark);
+
+            compEntries.forEach(en => en.rank = 0);
+
+            let currentRank = 1;
+            for (let i = 0; i < validEntries.length; i++) {
+                if (i > 0 && validEntries[i].mark < validEntries[i - 1].mark) {
+                    currentRank = currentRank + 1;
+                }
+                if (currentRank <= 3) {
+                    compEntries[validEntries[i].index].rank = currentRank;
+                } else {
+                    compEntries[validEntries[i].index].rank = 0;
+                }
+            }
+
+            compEntries.forEach((en, idx) => {
+                const rankElement = document.getElementById(`rank_display_${compId}_${idx}`);
+                if (rankElement) {
+                    rankElement.innerText = en.rank ? en.rank + ' സ്ഥാനം' : '-';
+                }
+            });
+        }
+
+        function saveMarks() {
+            const compId = document.getElementById('markCompSelect').value;
+            if(compId && entries[compId]) {
+                calculateAutoRanks(compId);
+            }
+            syncToCloud();
+            alert('മാർക്കുകളും സ്ഥാനങ്ങളും വിജയകരമായി സേവ് ചെയ്തു!');
+            updateDashboard();
+            renderMarkStatusList();
+        }
+
+        function generatePrintableMarkSheets(compId) {
+            const container = document.getElementById('printableMarkSheetsContainer');
+            container.innerHTML = '';
+
+            const comp = competitions.find(c => c.id == compId);
+            if(!comp || !entries[compId]) return;
+
+            let compEntries = entries[compId];
+            let sheetHtml = `
+            <div class="print-sheet">
+                <div class="print-header">
+                    <h2>BREEZE OF MADEENA <span style="font-size:11px; font-weight:normal;">MEELAD FEST - 2026</span></h2>
+                    <span>NASRUL HUDA MADRASA - GANDHIKKUNNU</span>
+                </div>
+                <div class="print-meta">
+                    <div>മത്സരം : ${comp.name}</div>
+                    <div>വിഭാഗം : ${comp.category} (${comp.gender || 'GEN'})</div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 35px;">Sl</th>
+                            <th style="width: 50px;">Code</th>
+                            <th style="width: 50px;">Chest</th>
+                            <th style="text-align:left; padding-left:5px;">Name</th>
+                            <th style="width: 40px;">Class</th>
+                            <th style="width: 80px;">TEAM</th>
+                            <th style="width: 45px;">Mark</th>
+                            <th style="width: 45px;">Prize</th>
+                            <th style="width: 45px;">Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+
+            compEntries.forEach((en, index) => {
+                const std = students.find(st => st.chest == en.chest);
+                let slNo = index + 1;
+                let code = en.code || '';
+                let chest = en.chest;
+                let name = en.name;
+                let stdClass = std ? std.stdClass : '';
+                let team = std ? std.group : '';
+                let mark = en.mark !== undefined && en.mark !== '' ? en.mark : '';
+                let prize = en.rank ? en.rank : '';
+                let point = '';
+
+                if(en.rank > 0) {
+                    if(comp.type === 'SINGLE') {
+                        if(en.rank === 1) point = 10;
+                        else if(en.rank === 2) point = 7;
+                        else if(en.rank === 3) point = 3;
+                    } else {
+                        if(en.rank === 1) point = 20;
+                        else if(en.rank === 2) point = 15;
+                        else if(en.rank === 3) point = 10;
+                    }
+                }
+
+                sheetHtml += `
+                        <tr>
+                            <td>${slNo}</td>
+                            <td>${code}</td>
+                            <td>${chest}</td>
+                            <td style="text-align: left; padding-left: 5px;">${name}</td>
+                            <td>${stdClass}</td>
+                            <td>${team}</td>
+                            <td>${mark}</td>
+                            <td>${prize}</td>
+                            <td>${point}</td>
+                        </tr>`;
+            });
+
+            sheetHtml += `
+                    </tbody>
+                </table>
+            </div>`;
+            container.innerHTML = sheetHtml;
+        }
+
+        function printMarkSheets() {
+            window.print();
+        }
+
+        function calculateGroupScoresAtMoment() {
+            let scores = { 'Najmul Hudha': 0, 'Shamsul Hudha': 0, 'Badrul Hudha': 0 };
+            for(let compId in entries) {
+                let comp = competitions.find(c => c.id == compId);
+                entries[compId].forEach(en => {
+                    if(en.rank > 0 && publishedStatus[compId]) {
+                        let std = students.find(s => s.chest == en.chest);
+                        if(std && scores[std.group] !== undefined) {
+                            let pts = 0;
+                            if(comp && comp.type === 'SINGLE') {
+                                if(en.rank === 1) pts = 10;
+                                else if(en.rank === 2) pts = 7;
+                                else if(en.rank === 3) pts = 3;
+                            } else {
+                                if(en.rank === 1) pts = 20;
+                                else if(en.rank === 2) pts = 15;
+                                else if(en.rank === 3) pts = 10;
+                            }
+                            scores[std.group] += pts;
+                        }
+                    }
+                });
+            }
+            return scores;
+        }
+
+        function simulatePointsIfPublished(compId, currentScores) {
+            let simScores = { ...currentScores };
+            let comp = competitions.find(c => c.id == compId);
+            if (!entries[compId]) return simScores;
+
+            entries[compId].forEach(en => {
+                if(en.rank > 0) {
+                    let std = students.find(s => s.chest == en.chest);
+                    if(std && simScores[std.group] !== undefined) {
+                        let pts = 0;
+                        if(comp && comp.type === 'SINGLE') {
+                            if(en.rank === 1) pts = 10;
+                            else if(en.rank === 2) pts = 7;
+                            else if(en.rank === 3) pts = 3;
+                        } else {
+                            if(en.rank === 1) pts = 20;
+                            else if(en.rank === 2) pts = 15;
+                            else if(en.rank === 3) pts = 10;
+                        }
+                        simScores[std.group] += pts;
+                    }
+                }
+            });
+            return simScores;
+        }
+
+        function renderPendingResults() {
+            const tbody = document.getElementById('pendingTableBody');
+            tbody.innerHTML = '';
+            
+            let pendingList = [];
+            competitions.forEach(c => {
+                let compEntries = entries[c.id];
+                let hasRanks = compEntries && compEntries.some(e => e.rank > 0);
+                let isPublished = publishedStatus[c.id] === true;
+
+                if (hasRanks && !isPublished) {
+                    pendingList.push(c);
+                }
+            });
+
+            const suggestionText = document.getElementById('smartSuggestionText');
+            if(pendingList.length > 0) {
+                let currentScores = calculateGroupScoresAtMoment();
+                let bestComp = pendingList[0];
+                let minGap = 999999;
+
+                pendingList.forEach(c => {
+                    let sim = simulatePointsIfPublished(c.id, currentScores);
+                    let vals = Object.values(sim).sort((a,b) => b - a);
+                    let gap = vals[0] - vals[vals.length - 1];
+                    
+                    if(gap < minGap) {
+                        minGap = gap;
+                        bestComp = c;
+                    }
+                });
+
+                suggestionText.innerHTML = `പോയിന്റ് നില പരമാവധി ഒപ്പത്തിനൊപ്പം (Close Fight) എത്തിക്കാൻ അടുത്തതായി പ്രഖ്യാപിക്കേണ്ടത്: <b>${bestComp.name} (${bestComp.category} - ${bestComp.gender || 'GEN'})</b> ആണ്.`;
+            } else {
+                suggestionText.innerText = 'നിലവിൽ ഫലം പ്രഖ്യാപിക്കാൻ ബാക്കിയുള്ള മത്സരങ്ങൾ ഒന്നുമില്ല.';
+            }
+
+            if (pendingList.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5">ഫലം പ്രഖ്യാപിക്കാൻ ബാക്കിയുള്ള മത്സരങ്ങൾ ഒന്നുമില്ല.</td></tr>';
+                return;
+            }
+
+            pendingList.forEach(c => {
+                tbody.innerHTML += `<tr>
+                    <td>${c.id}</td>
+                    <td>${c.name}</td>
+                    <td>${c.category} (${c.gender || 'GEN'})</td>
+                    <td><span style="color: orange; font-weight: bold;">പ്രഖ്യാപിക്കാൻ ബാക്കി</span></td>
+                    <td>
+                        <button onclick="showQuickResult(${c.id})" style="background: #0dcaf0; color: black; padding: 6px 10px; width: auto; margin-right: 5px;">👁️ ഫലം പരിശോധിക്കുക</button>
+                        <button onclick="togglePublishStatus(${c.id}, true)" style="background: #0d6efd; padding: 6px 12px; width: auto;">ഫലം പുറത്തുവിടുക ✅</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function showQuickResult(compId) {
+            const comp = competitions.find(c => c.id == compId);
+            const box = document.getElementById('quickResultBox');
+            const title = document.getElementById('quickBoxTitle');
+            const content = document.getElementById('quickBoxContent');
+
+            title.innerText = `${comp.name} (${comp.category} - ${comp.gender || 'GEN'}) വിജയികൾ`;
+            
+            let compEntries = entries[compId].filter(e => e.rank > 0).sort((a,b) => a.rank - b.rank);
+            if(compEntries.length === 0) {
+                content.innerHTML = '<p>വിജയികളെ കണ്ടെത്തിയിട്ടില്ല.</p>';
+            } else {
+                let html = '<table style="background: white;"><thead><tr><th>സ്ഥാനം</th><th>ചെസ്റ്റ് നം</th><th>പേര്</th><th>ഗ്രൂപ്പ്</th><th>പോയിന്റ് (Point)</th></tr></thead><tbody>';
+                compEntries.forEach(en => {
+                    const std = students.find(s => s.chest == en.chest);
+                    let pts = 0;
+                    if(comp.type === 'SINGLE') {
+                        if(en.rank === 1) pts = 10;
+                        else if(en.rank === 2) pts = 7;
+                        else if(en.rank === 3) pts = 3;
+                    } else {
+                        if(en.rank === 1) pts = 20;
+                        else if(en.rank === 2) pts = 15;
+                        else if(en.rank === 3) pts = 10;
+                    }
+                    html += `<tr>
+                        <td><strong>${en.rank} സ്ഥാനം</strong></td>
+                        <td>${en.chest}</td>
+                        <td>${en.name}</td>
+                        <td>${std ? std.group : '-'}</td>
+                        <td><span style="color: blue; font-weight: bold;">+${pts} Points</span></td>
+                    </tr>`;
+                });
+                html += '</tbody></table>';
+                content.innerHTML = html;
+            }
+
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderPublishedResults() {
+            const tbody = document.getElementById('publishedTableBody');
+            tbody.innerHTML = '';
+
+            let hasPublished = false;
+            competitions.forEach(c => {
+                let isPublished = publishedStatus[c.id] === true;
+
+                if (isPublished) {
+                    hasPublished = true;
+                    tbody.innerHTML += `<tr>
+                        <td>${c.id}</td>
+                        <td>${c.name}</td>
+                        <td>${c.category} (${c.gender || 'GEN'})</td>
+                        <td><span style="color: green; font-weight: bold;">പ്രഖ്യാപിച്ചു കഴിഞ്ഞു</span></td>
+                        <td>
+                            <button onclick="togglePublishStatus(${c.id}, false)" style="background: #dc3545; padding: 6px 12px; width: auto;">ഫലം പിൻവലിക്കുക ❌</button>
+                        </td>
+                    </tr>`;
+                }
+            });
+
+            if (!hasPublished) {
+                tbody.innerHTML = '<tr><td colspan="5">ഇതുവരെ ഫലങ്ങൾ ഒന്നും പ്രഖ്യാപിച്ചിട്ടില്ല.</td></tr>';
+            }
+        }
+
+        function togglePublishStatus(compId, status) {
+            publishedStatus[compId] = status;
+            syncToCloud();
+            
+            document.getElementById('quickResultBox').classList.add('hidden');
+            renderPendingResults();
+            renderPublishedResults();
+            updateDashboard();
+            
+            if (status) {
+                alert('ഫലം വിജയകരമായി പ്രഖ്യാപിച്ചു!');
+            } else {
+                alert('ഫലം പിൻവലിച്ചിരിക്കുന്നു.');
+            }
+        }
+
+        function renderResultCheckboxes() {
+            const container = document.getElementById('resultCheckboxContainer');
+            container.innerHTML = '';
+
+            let publishedComps = competitions.filter(c => publishedStatus[c.id] === true);
+
+            if (publishedComps.length === 0) {
+                container.innerHTML = '<p style="color: red;">ഇതുവരെ ഫലം പ്രഖ്യാപിച്ച മത്സരങ്ങൾ ഒന്നും ലഭ്യമല്ല.</p>';
+                document.getElementById('multiResultOutput').innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            publishedComps.forEach(c => {
+                html += `<div style="margin: 4px 0;">
+                    <label>
+                        <input type="checkbox" name="resultCompCheckbox" value="${c.id}" checked onchange="generateMultiResultsPreview()"> 
+                        <b>${c.id}. ${c.name}</b> (${c.category} - ${c.gender || 'GEN'} - ${c.type})
+                    </label>
+                </div>`;
+            });
+            container.innerHTML = html;
+            generateMultiResultsPreview();
+        }
+
+        function toggleSelectAllResults(status) {
+            const checkboxes = document.querySelectorAll('input[name="resultCompCheckbox"]');
+            checkboxes.forEach(cb => cb.checked = status);
+            generateMultiResultsPreview();
+        }
+
+        function generateMultiResultsPreview() {
+            const output = document.getElementById('multiResultOutput');
+            output.innerHTML = '';
+
+            const checkedBoxes = document.querySelectorAll('input[name="resultCompCheckbox"]:checked');
+            if(checkedBoxes.length === 0) {
+                output.innerHTML = '<p style="color: gray;">ദയവായി മുകളിൽ നിന്നും ഏതെങ്കിലും മത്സരങ്ങൾ തിരഞ്ഞെടുക്കുക.</p>';
+                return;
+            }
+
+            let fullHtml = '';
+            checkedBoxes.forEach(cb => {
+                let compId = cb.value;
+                const comp = competitions.find(c => c.id == compId);
+                if(!comp || !entries[compId]) return;
+
+                let compEntries = entries[compId].filter(e => e.rank > 0).sort((a,b) => a.rank - b.rank);
+                
+                fullHtml += `
+                <div class="print-sheet">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;" class="no-print">
+                        <button onclick="shareOnWhatsApp(${compId})" style="background: #25d366; color: white; padding: 6px 14px; width: auto; font-size: 13px; font-weight: bold; border-radius: 4px; border: none; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                            📱 WhatsApp-ലേക്ക് ഷെയർ ചെയ്യുക
+                        </button>
+                    </div>
+                    <div class="print-header">
+                        <h2>BREEZE OF MADEENA <span style="font-size:11px; font-weight:normal;">MEELAD FEST - 2026</span></h2>
+                        <span>NASRUL HUDA MADRASA - GANDHIKKUNNU (വിജയികളുടെ ലിസ്റ്റ്)</span>
+                    </div>
+                    <div class="print-meta">
+                        <div>മത്സരം : ${comp.name}</div>
+                        <div>വിഭാഗം : ${comp.category} (${comp.gender || 'GEN'})</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 70px;">സ്ഥാനം</th>
+                                <th style="width: 60px;">ചെസ്റ്റ് നം</th>
+                                <th style="text-align:left; padding-left:5px;">കുട്ടിയുടെ പേര്</th>
+                                <th style="width: 90px;">ഗ്രൂപ്പ്</th>
+                                <th style="width: 70px;">പോയിന്റ്</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+                if(compEntries.length === 0) {
+                    fullHtml += `<tr><td colspan="5">ഈ മത്സരത്തിൽ വിജയികളെ കണ്ടെത്തിയിട്ടില്ല.</td></tr>`;
+                } else {
+                    compEntries.forEach(en => {
+                        const std = students.find(s => s.chest == en.chest);
+                        let pts = 0;
+                        if(comp.type === 'SINGLE') {
+                            if(en.rank === 1) pts = 10;
+                            else if(en.rank === 2) pts = 7;
+                            else if(en.rank === 3) pts = 3;
+                        } else {
+                            if(en.rank === 1) pts = 20;
+                            else if(en.rank === 2) pts = 15;
+                            else if(en.rank === 3) pts = 10;
+                        }
+                        fullHtml += `<tr>
+                            <td><strong>${en.rank} സ്ഥാനം</strong></td>
+                            <td>${en.chest}</td>
+                            <td style="text-align: left; padding-left: 5px;">${en.name}</td>
+                            <td>${std ? std.group : '-'}</td>
+                            <td>+${pts} Points</td>
+                        </tr>`;
+                    });
+                }
+
+                fullHtml += `
+                        </tbody>
+                    </table>
+                </div>`;
+            });
+
+            output.innerHTML = fullHtml;
+        }
+
+        function shareOnWhatsApp(compId) {
+            const comp = competitions.find(c => c.id == compId);
+            if(!comp || !entries[compId]) return;
+
+            let compEntries = entries[compId].filter(e => e.rank > 0).sort((a,b) => a.rank - b.rank);
+            
+            let message = `━━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `🌟 *BREEZE OF MADEENA - 2026* 🌟\n`;
+            message += `🏫 *Nasrul Huda Madrasa, Gandhikkunnu*\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━━\n\n`;
+            message += `🏆 *മത്സരം:* ${comp.name}\n`;
+            message += `📂 *വിഭാഗം:* ${comp.category} (${comp.gender || 'GEN'})\n\n`;
+            message += `✨ *വിജയികളുടെ ലിസ്റ്റ്:* ✨\n`;
+            message += `─────────────────────\n`;
+
+            if(compEntries.length === 0) {
+                message += `_വിജയികളെ പ്രഖ്യാപിച്ചിട്ടില്ല._\n`;
+            } else {
+                compEntries.forEach(en => {
+                    const std = students.find(s => s.chest == en.chest);
+                    let pts = 0;
+                    if(comp.type === 'SINGLE') {
+                        if(en.rank === 1) pts = 10;
+                        else if(en.rank === 2) pts = 7;
+                        else if(en.rank === 3) pts = 3;
+                    } else {
+                        if(en.rank === 1) pts = 20;
+                        else if(en.rank === 2) pts = 15;
+                        else if(en.rank === 3) pts = 10;
+                    }
+                    
+                    let medal = en.rank === 1 ? '🥇 1st Place' : (en.rank === 2 ? '🥈 2nd Place' : '🥉 3rd Place');
+                    message += `*${medal}*\n`;
+                    message += `👤 *പേര്:* ${en.name}\n`;
+                    message += `🔢 *ചെസ്റ്റ് നം:* ${en.chest}\n`;
+                    message += `🏢 *ഗ്രൂപ്പ്:* ${std ? std.group : '-'}\n`;
+                    message += `⭐ *പോയിന്റ്:* +${pts} Points\n`;
+                    message += `─────────────────────\n`;
+                });
+            }
+
+            message += `\n🎉 *വിജയികൾക്ക് ഹൃദയം നിറഞ്ഞ അഭിനന്ദനങ്ങൾ!* 🎉`;
+
+            let whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function generateMultiResultsPrint() {
+            window.print();
+        }
+
+        function updateDashboard() {
+            let scores = calculateGroupScoresAtMoment();
+            let completed = 0;
+            let publishedCount = 0;
+
+            for(let compId in entries) {
+                let hasRank = entries[compId].some(e => e.rank > 0);
+                if(hasRank) completed++;
+                if(publishedStatus[compId]) publishedCount++;
+            }
+
+            document.getElementById('scoreNajmul').innerText = scores['Najmul Hudha'];
+            document.getElementById('scoreShamsul').innerText = scores['Shamsul Hudha'];
+            document.getElementById('scoreBadrul').innerText = scores['Badrul Hudha'];
+            
+            document.getElementById('publishedCountText').innerText = publishedCount;
+
+            let scoreArr = [
+                {name: 'Najmul Hudha', pts: scores['Najmul Hudha']},
+                {name: 'Shamsul Hudha', pts: scores['Shamsul Hudha']},
+                {name: 'Badrul Hudha', pts: scores['Badrul Hudha']}
+            ];
+            scoreArr.sort((a,b) => b.pts - a.pts);
+
+            let alertBox = document.getElementById('neckToNeckAlert');
+            let alertText = document.getElementById('neckToNeckText');
+            
+            if(publishedCount > 0 && (scoreArr[0].pts - scoreArr.pts <= 15)) {
+                alertBox.style.display = 'block';
+                alertText.innerHTML = `കടുത്ത മത്സരമാണ് നടക്കുന്നത്! '${scoreArr[0].name}' (${scoreArr[0].pts} pts) ഉം '${scoreArr[1].name}' (${scoreArr[1].pts} pts) ഉം തമ്മിൽ വളരെ അടുത്ത പോയിന്റ് വ്യത്യാസം മാത്രം!`;
+            } else {
+                alertBox.style.display = 'none';
+            }
+
+            document.getElementById('totalComps').innerText = competitions.length;
+            document.getElementById('completedComps').innerText = completed;
+            document.getElementById('publishedComps').innerText = publishedCount;
+        }
+
+        function refreshUI() {
+            renderStudents();
+            renderCompetitions();
+            updateDropdowns();
+            updateDashboard();
+            renderMarkStatusList();
+        }
+    </script>
+</body>
+</html>
